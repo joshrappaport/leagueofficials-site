@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://qknocijyywglylrqmkyt.supabase.co wss://qknocijyywglylrqmkyt.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07090f;--surface:#0f1117;--surface2:#151820;--border:#1e2330;
@@ -41,6 +41,9 @@ body{background:var(--bg);color:var(--white);font-family:var(--font-body);font-s
 .sidebar{width:220px;min-height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0}
 .sidebar-logo{padding:24px 20px 16px;font-family:var(--font-head);font-size:1rem;font-weight:800;border-bottom:1px solid var(--border)}
 .sidebar-logo span{color:var(--teal)}
+.login-logo,.sidebar-logo{font-family:'Outfit',sans-serif}
+.login-logo img,.sidebar-logo img{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:8px}
+.wm-tm{font-weight:400}
 .sidebar-tag{display:inline-block;background:var(--teal-dim);color:var(--teal);font-size:0.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
 nav{padding:12px 0;flex:1}
 .nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;color:var(--text2);font-weight:500;border-radius:0;transition:.15s;border-left:2px solid transparent}
@@ -162,7 +165,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <!-- LOGIN -->
 <div id="login-screen">
   <div class="login-box">
-    <div class="login-logo">League<span>Officials</span></div>
+    <div class="login-logo"><img src="whistle-icon.png" alt="">League<span>Officials<span class="wm-tm">&trade;</span></span></div>
     <div class="login-sub">Platform Admin Dashboard</div>
     <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="admin@email.com" autocomplete="email"></div>
     <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"></div>
@@ -174,7 +177,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <!-- APP -->
 <div id="app">
   <div class="sidebar">
-    <div class="sidebar-logo">League<span>Officials</span><span class="sidebar-tag">Admin</span></div>
+    <div class="sidebar-logo"><img src="whistle-icon.png" alt="">League<span>Officials<span class="wm-tm">&trade;</span></span><span class="sidebar-tag">Admin</span></div>
     <nav>
       <div class="nav-item active" onclick="navigate('overview')" id="nav-overview"><span class="nav-icon">📊</span> Overview</div>
       <div class="nav-item" onclick="navigate('waitlist')" id="nav-waitlist"><span class="nav-icon">📋</span> Waitlist <span class="nav-badge" id="wl-badge">0</span></div>

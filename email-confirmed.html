@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Email Confirmed · LeagueOfficials</title>
+<link rel="icon" type="image/png" href="whistle-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--surface:#0d1117;--border:#1e2d3d;--teal:#1dd4a8;--teal-dim:rgba(29,212,168,0.12);--teal-glow:rgba(29,212,168,0.25);--text:#e8edf5;--text2:#b0c0d4;--text3:#7a8ea8;--white:#fff;--font-head:'Outfit',sans-serif;--font-body:'DM Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px 40px;max-width:440px;width:100%;text-align:center}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:32px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:10px}
+.logo-name{font-family:var(--font-head);font-weight:800;font-size:1.2rem;color:var(--white)}
+.wm-a{color:var(--teal)}.wm-tm{font-weight:400}
+.icon{width:56px;height:56px;background:var(--teal-dim);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.6rem;color:var(--teal);font-weight:800}
+h1{font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:10px}
+.subtitle{font-size:0.93rem;color:var(--text2);line-height:1.65;margin-bottom:24px}
+.btn{display:inline-block;background:var(--teal);color:#000;font-family:var(--font-head);font-weight:700;font-size:0.95rem;padding:13px 28px;border-radius:10px;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;width:100%;margin-bottom:12px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--teal-glow)}
+.status-msg{font-size:0.88rem;color:var(--text3);margin-top:12px;line-height:1.6}
+#state-error{display:none}
+footer{margin-top:32px;font-size:0.8rem;color:var(--text3)}
+footer a{color:var(--text3);text-decoration:none}
+footer a:hover{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <a class="logo" href="/">
+    <img src="whistle-icon.png" alt="LeagueOfficials">
+    <span class="logo-name">League<span class="wm-a">Officials<span class="wm-tm">&trade;</span></span></span>
+  </a>
+
+  <!-- State: confirmed -->
+  <div id="state-ok">
+    <div class="icon">&#10003;</div>
+    <h1>Email Confirmed</h1>
+    <p class="subtitle">Your email address is confirmed. Go back to the LeagueOfficials app on your iPhone and tap Continue to finish signing up.</p>
+    <a href="leagueofficials://" class="btn">Open LeagueOfficials</a>
+    <p class="status-msg">Confirmed on a computer? Open the app on your iPhone and tap Continue. If you closed the app, Sign In with the email and password you chose.</p>
+  </div>
+
+  <!-- State: the link expired or was already used -->
+  <div id="state-error">
+    <div class="icon">!</div>
+    <h1>Link Expired</h1>
+    <p class="subtitle">This link has expired or was already used. If you already confirmed, go back to the app and tap Continue. If not, open the app and tap Resend email.</p>
+    <a href="leagueofficials://" class="btn">Open LeagueOfficials</a>
+  </div>
+</div>
+
+<footer>
+  <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/support.html">Support</a>
+</footer>
+
+<script>
+(function () {
+  // Supabase sends people here after it checks the link. An error comes back in the address.
+  var hash = new URLSearchParams(window.location.hash.replace('#', ''));
+  var query = new URLSearchParams(window.location.search);
+  var failed = hash.get('error') || query.get('error') || hash.get('error_code') || query.get('error_code');
+  if (failed) {
+    document.getElementById('state-ok').style.display = 'none';
+    document.getElementById('state-error').style.display = 'block';
+  }
+  // Sign-in tokens may arrive in the address. This page does not use them; clear them from the address bar.
+  if (window.location.hash || window.location.search) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+})();
+</script>
+
+</body>
+</html>

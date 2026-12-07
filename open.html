@@ -61,6 +61,7 @@ footer a:hover{color:var(--teal)}
     <h1>Open LeagueOfficials</h1>
     <p class="subtitle">Tap the button to open the app.</p>
     <a id="open-app-btn" href="leagueofficials://" class="btn" style="margin-top:8px">Open LeagueOfficials</a>
+    <p class="web-open-row" style="margin-top:16px"><a class="btn-ghost web-open" href="https://app.leagueofficials.app/">No iPhone? Open on the web</a></p>
   </div>
 
   <!-- State: fallback (app not installed) -->
@@ -71,6 +72,7 @@ footer a:hover{color:var(--teal)}
     <a href="https://apps.apple.com/us/app/leagueofficials/id6761329538" class="btn">Get the app</a>
     <br>
     <a id="retry-btn" href="leagueofficials://" class="btn-ghost">Try again</a>
+    <p class="web-open-row" style="margin-top:12px"><a class="btn-ghost web-open" href="https://app.leagueofficials.app/">No iPhone? Open on the web</a></p>
   </div>
 </div>
 
@@ -111,6 +113,19 @@ footer a:hover{color:var(--teal)}
       document.querySelector('#state-opening .subtitle').textContent = 'Tap the button to open this game in the app.';
     }
   } catch (e) { /* keep the ordinary link */ }
+
+  // The web version of the app is for officials. It takes the same path as the app link, after
+  // ?open=. A league link gets no web link.
+  try {
+    var webRows = document.querySelectorAll('.web-open-row');
+    var webLinks = document.querySelectorAll('.web-open');
+    var path = deepLink.replace('leagueofficials://', '');
+    var isLeagueLink = new URLSearchParams(window.location.search).get('r') === 'league';
+    for (var i = 0; i < webRows.length; i++) webRows[i].style.display = isLeagueLink ? 'none' : '';
+    if (path) {
+      for (var j = 0; j < webLinks.length; j++) webLinks[j].setAttribute('href', 'https://app.leagueofficials.app/?open=' + encodeURIComponent(path));
+    }
+  } catch (e) { /* keep the plain web link */ }
 
   function tryOpenApp(e) {
     if (e) e.preventDefault();

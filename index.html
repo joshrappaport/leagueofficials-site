@@ -727,6 +727,10 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
           <input type="text" class="waitlist-input" id="waitlist-zip" placeholder="10001" maxlength="5" inputmode="numeric" pattern="[0-9]*">
         </div>
       </div>
+      <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+        <label for="waitlist-website">Leave this field empty</label>
+        <input type="text" id="waitlist-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
       <button class="waitlist-submit" id="waitlist-btn" onclick="submitWaitlist()">Keep Me Posted →</button>
     </div>
     <div class="waitlist-msg" id="waitlist-msg"></div>
@@ -794,6 +798,7 @@ async function submitWaitlist(){
   btn.textContent='Joining...';btn.style.opacity='0.7';btn.style.pointerEvents='none';
   try{
     const body={email};
+    const hp=document.getElementById('waitlist-website');if(hp&&hp.value)body.website=hp.value;
     if(selectedRole)body.role=selectedRole;
     if(zip)body.zip_code=zip;
     if(selectedSports.length)body.sports=selectedSports;

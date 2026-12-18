@@ -141,7 +141,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 .tier-panel[data-tier="platinum"] .tier-panel-whistle img{filter:saturate(0) brightness(1.35) contrast(1.1)}
 .tier-panel[data-tier="diamond"] .tier-panel-whistle::before{border-color:var(--diamond);border-width:3.5px;box-shadow:0 0 24px rgba(185,242,255,0.4)}
 .tier-panel[data-tier="diamond"] .tier-panel-whistle::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(185,242,255,0.3);animation:diamond-pulse 2.5s ease-in-out infinite}
-.tier-panel[data-tier="diamond"] .tier-panel-whistle img{filter:saturate(0.5) hue-rotate(160deg) brightness(1.2)}
+.tier-panel[data-tier="diamond"] .tier-panel-whistle img{filter:saturate(0.4) hue-rotate(30deg) brightness(1.5) contrast(0.95)}
 @keyframes diamond-pulse{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 
 .tier-panel-heading{}
@@ -525,7 +525,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
         <span><div class="tier-nav-label">Platinum</div><div class="tier-nav-sub">250 games</div></span>
       </button>
       <button class="tier-nav-btn" data-tier="diamond" onclick="showTier('diamond',this)">
-        <img class="tier-nav-icon" src="whistle-icon.png" alt="Diamond" style="filter:saturate(0.5) hue-rotate(160deg) brightness(1.2)">
+        <img class="tier-nav-icon" src="whistle-icon.png" alt="Diamond" style="filter:saturate(0.4) hue-rotate(30deg) brightness(1.5) contrast(0.95)">
         <span><div class="tier-nav-label">Diamond</div><div class="tier-nav-sub">500 games</div></span>
       </button>
     </nav>

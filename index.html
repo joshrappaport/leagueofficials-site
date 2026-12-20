@@ -24,9 +24,9 @@
 <meta name="apple-itunes-app" content="app-id=6761329538">
 
 <link rel="icon" type="image/png" href="whistle-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07090f;--surface:#0d1117;--surface2:#141b27;--border:#1e2d3d;--teal:#1dd4a8;--teal-dim:rgba(29,212,168,0.12);--teal-glow:rgba(29,212,168,0.25);--blue:#3b82f6;--blue-dim:rgba(59,130,246,0.12);--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);--text:#e8edf5;--text2:#b0c0d4;--text3:#7a8ea8;--white:#fff;--bronze:#cd7f32;--silver:#c0c0c0;--gold:#ffd700;--platinum:#e5e4e2;--diamond:#b9f2ff;--font-head:'Outfit',sans-serif;--font-body:'DM Sans',sans-serif}
+:root{--bg:#07090f;--surface:#0d1117;--surface2:#141b27;--border:#1e2d3d;--teal:#1dd4a8;--teal-dim:rgba(29,212,168,0.12);--teal-glow:rgba(29,212,168,0.25);--blue:#3b82f6;--blue-dim:rgba(59,130,246,0.12);--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);--text:#e8edf5;--text2:#b0c0d4;--text3:#7a8ea8;--white:#fff;--bronze:#cd7f32;--silver:#c0c0c0;--gold:#ffd700;--platinum:#b9a8ff;--diamond:#b9f2ff;--font-head:'Outfit',sans-serif;--font-body:'DM Sans',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:rgba(7,9,15,0.6);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:all 0.3s}
 .nav.scrolled{border-bottom-color:var(--border);background:rgba(7,9,15,0.92)}
@@ -104,7 +104,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 .tiers-nav{position:sticky;top:88px;display:flex;flex-direction:column;gap:10px}
 .tier-nav-btn{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 18px;border-radius:14px;border:1px solid transparent;background:none;cursor:pointer;font-family:var(--font-body);transition:all 0.22s;text-align:center;width:100%}
 .tier-nav-btn:hover{background:var(--surface2)}
-.tier-nav-icon{width:36px;height:36px;border-radius:8px;flex-shrink:0;object-fit:cover}
+.tier-nav-icon{width:36px;height:36px;flex-shrink:0;object-fit:contain}
 .tier-nav-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid currentColor;transition:all 0.22s;display:none}
 .tier-nav-btn.active .tier-nav-dot{background:currentColor}
 .tier-nav-label{font-family:var(--font-head);font-weight:700;font-size:1rem}
@@ -130,18 +130,13 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 .tier-panel-top{display:flex;align-items:center;gap:20px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
 .tier-panel-whistle{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
 .tier-panel-whistle::before{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
-.tier-panel-whistle img{width:52px;height:52px;border-radius:10px;position:relative;z-index:1}
+.tier-panel-whistle img{width:52px;height:52px;object-fit:contain;position:relative;z-index:1}
 .tier-panel[data-tier="bronze"] .tier-panel-whistle::before{border-color:var(--bronze);box-shadow:0 0 12px rgba(205,127,50,0.2)}
-.tier-panel[data-tier="bronze"] .tier-panel-whistle img{filter:sepia(1) saturate(2) hue-rotate(-10deg) brightness(0.85)}
 .tier-panel[data-tier="silver"] .tier-panel-whistle::before{border-color:var(--silver)}
-.tier-panel[data-tier="silver"] .tier-panel-whistle img{filter:saturate(0) brightness(1.2) contrast(0.9)}
 .tier-panel[data-tier="gold"] .tier-panel-whistle::before{border-color:var(--gold);box-shadow:0 0 18px rgba(255,215,0,0.3)}
-.tier-panel[data-tier="gold"] .tier-panel-whistle img{filter:sepia(1) saturate(3) hue-rotate(10deg) brightness(1.1)}
-.tier-panel[data-tier="platinum"] .tier-panel-whistle::before{border-color:var(--platinum);box-shadow:0 0 18px rgba(229,228,226,0.3)}
-.tier-panel[data-tier="platinum"] .tier-panel-whistle img{filter:saturate(0) brightness(1.35) contrast(1.1)}
+.tier-panel[data-tier="platinum"] .tier-panel-whistle::before{border-color:var(--platinum);box-shadow:0 0 18px rgba(185,168,255,0.3)}
 .tier-panel[data-tier="diamond"] .tier-panel-whistle::before{border-color:var(--diamond);border-width:3.5px;box-shadow:0 0 24px rgba(185,242,255,0.4)}
 .tier-panel[data-tier="diamond"] .tier-panel-whistle::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(185,242,255,0.3);animation:diamond-pulse 2.5s ease-in-out infinite}
-.tier-panel[data-tier="diamond"] .tier-panel-whistle img{filter:saturate(0.4) hue-rotate(30deg) brightness(1.5) contrast(0.95)}
 @keyframes diamond-pulse{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 
 .tier-panel-heading{}
@@ -278,7 +273,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
   .tiers-nav::-webkit-scrollbar{display:none}
   .tier-nav-btn{flex:0 0 auto;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;text-align:center;width:calc(20% - 7px);min-width:56px;max-width:80px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface)}
   .tier-nav-btn.active{background:var(--surface2);border-color:currentColor!important}
-  .tier-nav-icon{width:26px;height:26px;border-radius:5px}
+  .tier-nav-icon{width:26px;height:26px}
   .tier-nav-sub{display:none}
   .tier-nav-label{font-size:0.72rem;font-weight:700}
   .tier-panel-inner{padding:20px 16px;border-radius:16px}
@@ -509,23 +504,23 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
     <!-- Sticky left nav -->
     <nav class="tiers-nav" aria-label="Tier navigation">
       <button class="tier-nav-btn active" data-tier="bronze" onclick="showTier('bronze',this)">
-        <img class="tier-nav-icon" src="whistle-icon.png" alt="Bronze" style="filter:sepia(1) saturate(2) hue-rotate(-10deg) brightness(0.85)">
+        <img class="tier-nav-icon" src="tiers/tier-bronze.png" alt="Bronze">
         <span><div class="tier-nav-label">Bronze</div><div class="tier-nav-sub">Starting out</div></span>
       </button>
       <button class="tier-nav-btn" data-tier="silver" onclick="showTier('silver',this)">
-        <img class="tier-nav-icon" src="whistle-icon.png" alt="Silver" style="filter:saturate(0) brightness(1.2) contrast(0.9)">
+        <img class="tier-nav-icon" src="tiers/tier-silver.png" alt="Silver">
         <span><div class="tier-nav-label">Silver</div><div class="tier-nav-sub">50 games</div></span>
       </button>
       <button class="tier-nav-btn" data-tier="gold" onclick="showTier('gold',this)">
-        <img class="tier-nav-icon" src="whistle-icon.png" alt="Gold" style="filter:sepia(1) saturate(3) hue-rotate(10deg) brightness(1.1)">
+        <img class="tier-nav-icon" src="tiers/tier-gold.png" alt="Gold">
         <span><div class="tier-nav-label">Gold</div><div class="tier-nav-sub">150 games</div></span>
       </button>
       <button class="tier-nav-btn" data-tier="platinum" onclick="showTier('platinum',this)">
-        <img class="tier-nav-icon" src="whistle-icon.png" alt="Platinum" style="filter:saturate(0) brightness(1.35) contrast(1.1)">
+        <img class="tier-nav-icon" src="tiers/tier-platinum.png" alt="Platinum">
         <span><div class="tier-nav-label">Platinum</div><div class="tier-nav-sub">250 games</div></span>
       </button>
       <button class="tier-nav-btn" data-tier="diamond" onclick="showTier('diamond',this)">
-        <img class="tier-nav-icon" src="whistle-icon.png" alt="Diamond" style="filter:saturate(0.4) hue-rotate(30deg) brightness(1.5) contrast(0.95)">
+        <img class="tier-nav-icon" src="tiers/tier-diamond.png" alt="Diamond">
         <span><div class="tier-nav-label">Diamond</div><div class="tier-nav-sub">500 games</div></span>
       </button>
     </nav>
@@ -536,7 +531,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
       <div class="tier-panel active" data-tier="bronze">
         <div class="tier-panel-inner">
           <div class="tier-panel-top">
-            <div class="tier-panel-whistle"><img src="whistle-icon.png" alt="Bronze tier"></div>
+            <div class="tier-panel-whistle"><img src="tiers/tier-bronze.png" alt="Bronze tier"></div>
             <div class="tier-panel-heading">
               <div class="tier-panel-req">Entry Level</div>
               <div class="tier-panel-name">Bronze</div>
@@ -561,7 +556,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
       <div class="tier-panel" data-tier="silver">
         <div class="tier-panel-inner">
           <div class="tier-panel-top">
-            <div class="tier-panel-whistle"><img src="whistle-icon.png" alt="Silver tier"></div>
+            <div class="tier-panel-whistle"><img src="tiers/tier-silver.png" alt="Silver tier"></div>
             <div class="tier-panel-heading">
               <div class="tier-panel-req">50 Games Logged</div>
               <div class="tier-panel-name">Silver</div>
@@ -586,7 +581,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
       <div class="tier-panel" data-tier="gold">
         <div class="tier-panel-inner">
           <div class="tier-panel-top">
-            <div class="tier-panel-whistle"><img src="whistle-icon.png" alt="Gold tier"></div>
+            <div class="tier-panel-whistle"><img src="tiers/tier-gold.png" alt="Gold tier"></div>
             <div class="tier-panel-heading">
               <div class="tier-panel-req">150 Games Logged</div>
               <div class="tier-panel-name">Gold</div>
@@ -611,7 +606,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
       <div class="tier-panel" data-tier="platinum">
         <div class="tier-panel-inner">
           <div class="tier-panel-top">
-            <div class="tier-panel-whistle"><img src="whistle-icon.png" alt="Platinum tier"></div>
+            <div class="tier-panel-whistle"><img src="tiers/tier-platinum.png" alt="Platinum tier"></div>
             <div class="tier-panel-heading">
               <div class="tier-panel-req">250 Games Logged</div>
               <div class="tier-panel-name">Platinum</div>
@@ -636,11 +631,11 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
       <div class="tier-panel" data-tier="diamond">
         <div class="tier-panel-inner">
           <div class="tier-panel-top">
-            <div class="tier-panel-whistle"><img src="whistle-icon.png" alt="Diamond tier"></div>
+            <div class="tier-panel-whistle"><img src="tiers/tier-diamond.png" alt="Diamond tier"></div>
             <div class="tier-panel-heading">
               <div class="tier-panel-req">500 Games Logged</div>
               <div class="tier-panel-name">Diamond</div>
-              <div class="tier-panel-tagline">Elite by every measure.</div>
+              <div class="tier-panel-tagline">The top of the ladder. 500 games worked.</div>
             </div>
           </div>
           <div class="tier-panel-body">
@@ -650,8 +645,8 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
               <div class="tier-stat-note">The highest tier. No shortcuts.</div>
             </div>
             <div class="tier-stat-box">
-              <div class="tier-stat-label">Platform Status</div>
-              <div class="tier-stat-val">Elite</div>
+              <div class="tier-stat-label">Games Worked</div>
+              <div class="tier-stat-val">500+</div>
               <div class="tier-stat-note">500 games worked on LeagueOfficials.</div>
             </div>
           </div>

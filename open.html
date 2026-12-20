@@ -127,6 +127,19 @@ footer a:hover{color:var(--teal)}
     }
   } catch (e) { /* keep the plain web link */ }
 
+  // The app is iPhone only. On an Android phone or a computer, a link for an official goes
+  // straight to the web version. An iPad reports itself as a Mac, so it is told apart by touch.
+  // League links and links that do not say who they are for keep this page.
+  try {
+    var ua = navigator.userAgent || '';
+    var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (!isApple && new URLSearchParams(window.location.search).get('r') === 'ref') {
+      var webPath = deepLink.replace('leagueofficials://', '');
+      window.location.replace('https://app.leagueofficials.app/' + (webPath ? '?open=' + encodeURIComponent(webPath) : ''));
+      return;
+    }
+  } catch (e) { /* keep this page */ }
+
   function tryOpenApp(e) {
     if (e) e.preventDefault();
     window.location.href = deepLink;

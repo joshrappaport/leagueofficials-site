@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board 40 officials | LeagueOfficials</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="whistle-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--surface:#0d1117;--surface2:#141b27;--border:#1e2d3d;--teal:#1dd4a8;--teal-dim:rgba(29,212,168,0.12);--text:#e8edf5;--text2:#b0c0d4;--text3:#7a8ea8;--white:#fff;--warn:#f59e0b;--font-head:'Outfit',sans-serif;--font-body:'DM Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;max-width:480px;width:100%}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:10px}
+.logo-name{font-family:var(--font-head);font-weight:800;font-size:1.2rem;color:var(--white)}
+.wm-a{color:var(--teal)}.wm-tm{font-weight:400}
+h1{font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:6px;text-align:center}
+.subtitle{font-size:0.95rem;color:var(--text2);margin-bottom:20px;text-align:center}
+.btn{display:block;width:100%;background:var(--teal);color:#000;font-family:var(--font-head);font-weight:700;font-size:1rem;padding:14px 20px;border-radius:12px;border:none;cursor:pointer;margin-bottom:8px}
+a.btn{text-align:center;text-decoration:none}
+.btn[disabled]{opacity:0.5;cursor:default}
+.msg{font-size:0.95rem;color:var(--text2);text-align:center;margin-top:8px}
+footer{margin-top:24px;font-size:0.8rem;color:var(--text3);text-align:center}
+footer a{color:var(--text3)}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="logo" href="/">
+    <img src="whistle-icon.png" alt="LeagueOfficials">
+    <span class="logo-name">League<span class="wm-a">Officials<span class="wm-tm">&trade;</span></span></span>
+  </a>
+  <h1 id="title">Are you in IAABO Board 40?</h1>
+  <p class="subtitle" id="subtitle">Loading.</p>
+  <button class="btn" id="join" type="button" style="display:none">I'm in Board 40</button>
+  <a class="btn" id="games" href="/open?r=ref" style="display:none">See Games</a>
+  <p class="msg" id="msg"></p>
+</div>
+<footer>Questions? <a href="mailto:hello@leagueofficials.app">hello@leagueofficials.app</a></footer>
+
+<script>
+(function () {
+  var API = 'https://qknocijyywglylrqmkyt.supabase.co/rest/v1/rpc/';
+  var KEY = 'sb_publishable_JzYNgZIPBNQ3Ttx6-AyADg_1FHiPc_0';
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var token = new URLSearchParams(window.location.search).get('t') || '';
+  var busy = false;
+
+  var elTitle = document.getElementById('title');
+  var elSub = document.getElementById('subtitle');
+  var elJoin = document.getElementById('join');
+  var elGames = document.getElementById('games');
+  var elMsg = document.getElementById('msg');
+
+  function call(fn) {
+    return fetch(API + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': KEY },
+      body: JSON.stringify({ p_token: token })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('request failed');
+      return r.json();
+    });
+  }
+
+  function problem() {
+    elMsg.textContent = 'Something went wrong. Check your connection and try again.';
+  }
+
+  function render(data) {
+    var state = data && data.ok === true ? data.state : 'expired';
+    elJoin.style.display = state === 'ask' ? 'block' : 'none';
+    elGames.style.display = state === 'listed' ? 'block' : 'none';
+    if (state === 'ask') {
+      elSub.textContent = 'Hi ' + data.first_name + '. If you are, tap the button and we will put you on the ' + data.league + ' list. You can claim its games right away.';
+    } else if (state === 'listed') {
+      elTitle.textContent = 'You are on the list, ' + data.first_name;
+      elSub.textContent = 'You can claim ' + data.league + ' games now. Open the app, pick a game and tap Claim Game.';
+      elMsg.textContent = 'Have your IAABO card? Add a photo of it in the app, under Profile.';
+    } else {
+      elTitle.textContent = state === 'used' ? 'This link was already used' : 'This link has expired';
+      elSub.textContent = 'Email hello@leagueofficials.app and we will help.';
+    }
+  }
+
+  elJoin.onclick = function () {
+    if (busy) return;
+    busy = true;
+    elJoin.disabled = true;
+    elMsg.textContent = '';
+    call('board40_link_join')
+      .then(render)
+      .catch(problem)
+      .then(function () { busy = false; elJoin.disabled = false; });
+  };
+
+  if (!UUID.test(token)) { render(null); return; }
+  call('board40_link_view')
+    .then(render)
+    .catch(function () { elSub.textContent = ''; problem(); });
+})();
+</script>
+</body>
+</html>

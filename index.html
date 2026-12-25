@@ -325,6 +325,18 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 @media(max-width:768px){
   .section-phone{display:none}
 }
+/* Hero whistle: plays once, silent, rests on the last frame */
+.hero-video{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 7%,#000 66%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 7%,#000 66%,transparent 98%);mask-composite:intersect;transition:opacity 0.2s}
+.hero-video.wait{opacity:0}
+@media(min-width:900px){
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:24px;text-align:left}
+.hero .section-title,.hero .section-sub,.hero .sport-chips{margin-left:0;margin-right:0}
+.hero .sport-chips{justify-content:flex-start}
+}
+@media(max-width:899px){
+.hero{display:flex;flex-direction:column}
+.hero-video{order:-1;width:220px;margin:-22px auto -26px}
+}
 </style>
 </head>
 <body>
@@ -341,6 +353,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 </nav>
 
 <section class="hero">
+  <div class="hero-copy">
   <div class="section-eyebrow">Referee Scheduling for Youth Sports</div>
   <h1 class="section-title">Post a Game.<br><span class="hl">Get a Ref. Done.</span></h1>
   <p class="section-sub">Built for youth leagues everywhere. Post your games and local officials claim them. No group texts, no spreadsheets, no chasing.</p>
@@ -355,7 +368,8 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
     <div class="sport-chip"><span>🥍</span> Lacrosse</div>
     <div class="sport-chip"><span>🏐</span> Volleyball</div>
   </div>
-
+  </div>
+  <video class="hero-video" id="hero-video" src="hero-whistle.mp4" poster="hero-whistle.jpg" width="720" height="900" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
 </section>
 
 <hr class="section-divider">
@@ -747,6 +761,14 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 
 <script>
 const nav=document.getElementById('nav');
+const heroVideo=document.getElementById('hero-video');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const show=()=>heroVideo.classList.remove('wait');
+  heroVideo.classList.add('wait');
+  heroVideo.addEventListener('playing',show,{once:true});
+  setTimeout(show,1500);
+  heroVideo.play().catch(show);
+}
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
 const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));

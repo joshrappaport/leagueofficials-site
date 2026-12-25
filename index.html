@@ -325,7 +325,7 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 @media(max-width:768px){
   .section-phone{display:none}
 }
-/* Hero whistle: plays once, silent, rests on the last frame */
+/* Hero whistle: silent, rests on the last frame, starts again every 7 seconds */
 .hero-video{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 7%,#000 66%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 7%,#000 66%,transparent 98%);mask-composite:intersect;transition:opacity 0.2s}
 .hero-video.wait{opacity:0}
 @media(min-width:900px){
@@ -765,9 +765,17 @@ const heroVideo=document.getElementById('hero-video');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const show=()=>heroVideo.classList.remove('wait');
   heroVideo.classList.add('wait');
-  heroVideo.addEventListener('playing',show,{once:true});
+  heroVideo.addEventListener('playing',show);
   setTimeout(show,1500);
   heroVideo.play().catch(show);
+  // Starts again every 7 seconds: 4.3 of video, a rest on the last frame, a short fade. Waits while out of view.
+  const again=()=>{
+    const box=heroVideo.getBoundingClientRect();
+    if(document.hidden||box.bottom<0||box.top>innerHeight){setTimeout(again,1000);return}
+    heroVideo.classList.add('wait');
+    setTimeout(()=>{heroVideo.currentTime=0;heroVideo.play().catch(()=>{heroVideo.currentTime=heroVideo.duration;show()})},250);
+  };
+  heroVideo.addEventListener('ended',()=>setTimeout(again,2450));
 }
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
 const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.1});

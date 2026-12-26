@@ -111,6 +111,8 @@ h2 .tag {
 .footer { padding: 40px 32px; border-top: 1px solid var(--border); text-align: center; font-size: 0.72rem; color: var(--text3); }
 .footer a { color: var(--text3); margin: 0 10px; }
 .footer a:hover { color: var(--teal); text-decoration: none; }
+/* The app's teal line */
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);pointer-events:none}
 </style>
 </head>
 <body>

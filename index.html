@@ -29,6 +29,8 @@
 :root{--bg:#07090f;--surface:#0d1117;--surface2:#141b27;--border:#1e2d3d;--teal:#1dd4a8;--teal-dim:rgba(29,212,168,0.12);--teal-glow:rgba(29,212,168,0.25);--blue:#3b82f6;--blue-dim:rgba(59,130,246,0.12);--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);--text:#e8edf5;--text2:#b0c0d4;--text3:#7a8ea8;--white:#fff;--bronze:#cd7f32;--silver:#c0c0c0;--gold:#ffd700;--platinum:#b9a8ff;--diamond:#b9f2ff;--font-head:'Outfit',sans-serif;--font-body:'DM Sans',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:hidden}body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:rgba(7,9,15,0.6);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:all 0.3s}
+/* The app's teal line. Inside the bar, so Safari doesn't color the status bar with it */
+.nav::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);pointer-events:none}
 .nav.scrolled{border-bottom-color:var(--border);background:rgba(7,9,15,0.92)}
 .nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:var(--white);text-decoration:none}
 .nav-brand img{width:34px;height:34px;border-radius:8px}
@@ -411,7 +413,7 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
       <li class="tier-diamond"><img src="tiers/tier-diamond.png" alt="" width="48" height="48"><strong>Diamond</strong><span>500 games</span></li>
     </ol>
   </div>
-  <video class="tier-video" id="tier-video" src="tier-roll.mp4" poster="tier-roll.jpg" width="640" height="634" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+  <video class="tier-video" id="tier-video" src="tier-roll.mp4" poster="tier-roll.jpg" width="640" height="634" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
 </section>
 
 <hr class="section-divider">
@@ -489,7 +491,7 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
 </section>
 
 <footer class="footer">
-  <video class="sign-off" id="sign-off" src="sign-off.mp4" poster="sign-off.jpg" width="880" height="734" muted playsinline preload="metadata" tabindex="-1" role="img" aria-label="LeagueOfficials. More games for refs. More refs for leagues."></video>
+  <video class="sign-off" id="sign-off" src="sign-off.mp4?v=2" poster="sign-off.jpg?v=2" width="880" height="734" muted playsinline preload="auto" tabindex="-1" role="img" aria-label="LeagueOfficials. More games for refs. More refs for leagues."></video>
   <a href="https://apps.apple.com/us/app/leagueofficials/id6761329538" class="hero-cta">Get the App →</a>
   <div class="footer-social">
     <a href="https://www.instagram.com/leagueofficialsapp/" target="_blank" rel="noopener" aria-label="LeagueOfficials on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></a>
@@ -511,25 +513,39 @@ const heroVideo=document.getElementById('hero-video');
 const tierVideo=document.getElementById('tier-video');
 const signOff=document.getElementById('sign-off');
 const onScreen=el=>{const b=el.getBoundingClientRect();return !document.hidden&&b.bottom>0&&b.top<innerHeight};
-// Plays a silent clip, rests on its last frame, fades and starts again. Waits while out of view.
-function loop(video,rest){
+// Plays a silent clip once it is on screen. With a rest, it fades and starts again after that many ms.
+// A phone can pause a clip partway (scrolling, switching apps, a call) and never resume it, so each
+// clip is checked while it is on screen: a stopped one is started again, and one that still won't
+// move goes back to its picture, which shows the finished frame.
+function clip(video,{rest=0,rate=1}={}){
+  let started=false,resting=false,last=-1,tries=0;
+  const show=()=>video.classList.remove('wait');
+  const play=()=>{video.playbackRate=rate;video.play().catch(()=>{})};
   const again=()=>{
     if(!onScreen(video)){setTimeout(again,1000);return}
     video.classList.add('wait');
-    setTimeout(()=>{video.currentTime=0;video.play().catch(()=>{video.currentTime=video.duration;video.classList.remove('wait')})},250);
+    setTimeout(()=>{resting=false;last=-1;video.currentTime=0;play()},250);
   };
-  video.addEventListener('playing',()=>video.classList.remove('wait'));
-  video.addEventListener('ended',()=>setTimeout(again,rest));
+  video.addEventListener('playing',show);
+  video.addEventListener('ended',()=>{resting=true;if(rest)setTimeout(again,rest)});
+  setInterval(()=>{
+    if(!onScreen(video)){tries=0;last=-1;return}
+    if(!started||resting)return;
+    if(!video.paused&&video.currentTime!==last){last=video.currentTime;tries=0;return}
+    last=video.currentTime;
+    const limit=video.readyState<3?16:4; // still loading: give it longer
+    if(++tries<limit)play();
+    else if(tries===limit){video.load();show()}
+  },600);
+  return ()=>{started=true;play()};
 }
 function whenSeen(el,start){
   new IntersectionObserver((entries,o)=>{if(entries.some(e=>e.isIntersecting)){o.disconnect();start()}},{threshold:0.4}).observe(el);
 }
 if(!calm){
-  const show=()=>heroVideo.classList.remove('wait');
   heroVideo.classList.add('wait');
-  loop(heroVideo,2450); // 4.3 seconds of video, so it starts again every 7
-  setTimeout(show,1500);
-  heroVideo.play().catch(show);
+  setTimeout(()=>heroVideo.classList.remove('wait'),1500);
+  clip(heroVideo,{rest:2450})(); // 4.3 seconds of video, so it starts again every 7
 
   // The tier list lights up with the whistle in the clip
   const rows=[...document.querySelectorAll('.tier-row li')],starts=[0,0.95,1.5,2,2.38];
@@ -539,10 +555,9 @@ if(!calm){
     if(!tierVideo.paused)requestAnimationFrame(light);
   };
   tierVideo.addEventListener('playing',light);
-  loop(tierVideo,3500);
-  whenSeen(tierVideo,()=>{tierVideo.playbackRate=0.75;tierVideo.play().catch(()=>{})});
+  whenSeen(tierVideo,clip(tierVideo,{rest:3500,rate:0.75}));
 
-  whenSeen(signOff,()=>signOff.play().catch(()=>{}));
+  whenSeen(signOff,clip(signOff));
   document.querySelectorAll('.browse,.claim').forEach(phone=>whenSeen(phone,()=>Promise.all([...phone.querySelectorAll('img')].map(i=>i.decode())).then(()=>phone.classList.add('run'),()=>{})));
 
   // Fields draw themselves in once, then a light runs around the edge while they are on screen

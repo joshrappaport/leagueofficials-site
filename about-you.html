@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who sent you? | LeagueOfficials</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="whistle-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--surface:#0d1117;--surface2:#141b27;--border:#1e2d3d;--teal:#1dd4a8;--teal-dim:rgba(29,212,168,0.12);--text:#e8edf5;--text2:#b0c0d4;--text3:#7a8ea8;--white:#fff;--warn:#f59e0b;--font-head:'Outfit',sans-serif;--font-body:'DM Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;max-width:480px;width:100%}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:10px}
+.logo-name{font-family:var(--font-head);font-weight:800;font-size:1.2rem;color:var(--white)}
+.wm-a{color:var(--teal)}.wm-tm{font-weight:400}
+h1{font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:6px;text-align:center}
+.subtitle{font-size:0.95rem;color:var(--text2);margin-bottom:20px;text-align:center}
+label,legend{display:block;font-weight:600;font-size:0.95rem;color:var(--text);margin-bottom:8px}
+.opt{font-weight:400;color:var(--text3)}
+fieldset{border:0;margin-bottom:20px}
+input[type=text]{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--font-body);font-size:16px;padding:13px 14px;margin-bottom:20px}
+input[type=text]::placeholder{color:var(--text3)}
+input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:block;padding:10px 14px;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text2);font-size:0.9rem;font-weight:600}
+.chips input:checked+span{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+.chips input:focus-visible+span{outline:2px solid var(--teal);outline-offset:1px}
+.btn{display:block;width:100%;background:var(--teal);color:#000;font-family:var(--font-head);font-weight:700;font-size:1rem;padding:14px 20px;border-radius:12px;border:none;cursor:pointer;margin-bottom:8px}
+.btn[disabled]{opacity:0.5;cursor:default}
+.msg{font-size:0.95rem;color:var(--text2);text-align:center;margin-top:8px}
+footer{margin-top:24px;font-size:0.8rem;color:var(--text3);text-align:center}
+footer a{color:var(--text3)}
+/* The app's teal line */
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="logo" href="/">
+    <img src="whistle-icon.png" alt="LeagueOfficials">
+    <span class="logo-name">League<span class="wm-a">Officials<span class="wm-tm">&trade;</span></span></span>
+  </a>
+  <h1 id="title">Who sent you?</h1>
+  <p class="subtitle" id="subtitle">Loading.</p>
+  <form id="form" style="display:none" novalidate>
+    <label for="by">Who told you about LeagueOfficials?</label>
+    <input type="text" id="by" maxlength="80" autocomplete="off" placeholder="A person, league or group">
+    <fieldset>
+      <legend>How long have you officiated?</legend>
+      <div class="chips" id="chips"></div>
+    </fieldset>
+    <label for="where">Where? <span class="opt">(optional)</span></label>
+    <input type="text" id="where" maxlength="200" autocomplete="off" placeholder="Leagues, schools or towns">
+    <button class="btn" id="send" type="submit">Send</button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+</div>
+<footer>Questions? <a href="mailto:hello@leagueofficials.app">hello@leagueofficials.app</a></footer>
+
+<script>
+(function () {
+  var API = 'https://qknocijyywglylrqmkyt.supabase.co/rest/v1/rpc/';
+  var KEY = 'sb_publishable_JzYNgZIPBNQ3Ttx6-AyADg_1FHiPc_0';
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  // The database accepts these exact words only.
+  var YEARS = ['New to it', '1\u20132 years', '3\u20135 years', '6\u201310 years', '10+ years'];
+  var token = new URLSearchParams(window.location.search).get('t') || '';
+  var busy = false;
+  function el(id) { return document.getElementById(id); }
+
+  YEARS.forEach(function (y) {
+    var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+    i.type = 'radio'; i.name = 'years'; i.value = y; s.textContent = y;
+    l.appendChild(i); l.appendChild(s); el('chips').appendChild(l);
+  });
+
+  function call(fn, body) {
+    body.p_token = token;
+    return fetch(API + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': KEY },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('request failed');
+      return r.json();
+    });
+  }
+
+  function problem() {
+    el('msg').textContent = 'Something went wrong. Check your connection and try again.';
+  }
+
+  function render(data) {
+    var state = data && data.ok === true ? data.state : 'expired';
+    el('form').style.display = state === 'ask' ? 'block' : 'none';
+    if (state === 'ask') {
+      el('subtitle').textContent = 'Hi ' + data.first_name + '. Your answers help us match you with a league.';
+    } else if (state === 'answered') {
+      el('title').textContent = 'Thank you, ' + data.first_name;
+      el('subtitle').textContent = 'We have your answers. You get an email when a league adds you to its list.';
+    } else {
+      el('title').textContent = 'This link has expired';
+      el('subtitle').textContent = 'Email hello@leagueofficials.app and we will help.';
+    }
+  }
+
+  el('form').oninput = function () { el('msg').textContent = ''; };
+
+  el('form').onsubmit = function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var by = el('by').value.trim();
+    var years = document.querySelector('input[name=years]:checked');
+    if (!by) { el('msg').textContent = 'Tell us who sent you, or how you found us.'; el('by').focus(); return; }
+    if (!years) { el('msg').textContent = 'Pick how long you have officiated.'; return; }
+    busy = true;
+    el('send').disabled = true;
+    el('msg').textContent = '';
+    call('signup_questions_answer', { p_referred_by: by, p_experience: years.value, p_where: el('where').value.trim() })
+      .then(render)
+      .catch(problem)
+      .then(function () { busy = false; el('send').disabled = false; });
+  };
+
+  if (!UUID.test(token)) { render(null); return; }
+  call('signup_questions_view', {})
+    .then(render)
+    .catch(function () { el('subtitle').textContent = ''; problem(); });
+})();
+</script>
+</body>
+</html>

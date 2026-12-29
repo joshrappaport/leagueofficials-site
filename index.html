@@ -339,6 +339,111 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
 @media(min-width:900px) and (hover:hover) and (pointer:fine){.hero-copy .hero-cta{vertical-align:middle}.scan{display:inline-flex;align-items:center;gap:12px;margin-left:24px;vertical-align:middle;color:var(--text2);font-size:.88rem;font-weight:500}.scan img{border-radius:8px}}
 @media(max-width:899px){.league-cta{margin-top:14px;padding:9px 20px;font-size:.92rem}}
 </style>
+<style>
+/* ── Sizes. --u follows the window (width and height), so every section grows with it and still fits one screen ── */
+.sport-chip svg,.sport-btn svg{stroke-width:2.1}
+@media(min-height:500px) and (min-width:640px){
+:root{--u:min(1vw,1.8vh)}
+.nav{padding:clamp(12px,1.05*var(--u),18px) max(24px,4vw)}
+.nav-brand{font-size:clamp(1.2rem,1.6*var(--u),1.7rem)}.nav-brand img{width:clamp(36px,3*var(--u),50px);height:auto}
+.nav-links{gap:clamp(20px,2.4*var(--u),40px)}.nav-links a{font-size:clamp(0.95rem,1.15*var(--u),1.2rem)}.nav-links .nav-cta{padding:0.6em 1.2em;border-radius:10px}
+.hero,.split{max-width:1680px;column-gap:clamp(16px,3vw,64px);padding:clamp(72px,6.2*var(--u),100px) max(28px,5vw) 24px}
+.hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.section-eyebrow{font-size:clamp(0.78rem,1.1*var(--u),1.15rem);letter-spacing:0.18em}
+.hero .section-title{font-size:clamp(2.7rem,5.7*var(--u),5.9rem);line-height:1.04;margin-bottom:0.28em}
+.split .section-title{font-size:clamp(2.3rem,4.7*var(--u),4.9rem);line-height:1.06}
+.section-sub,.hero .section-sub{font-size:clamp(1.12rem,1.65*var(--u),1.8rem);line-height:1.45;max-width:24em}
+.hero .section-sub{max-width:20em;margin-bottom:1.3em}
+.hero-cta,.league-cta{font-size:clamp(1.1rem,1.45*var(--u),1.6rem);padding:0.95em 2.3em;border-radius:14px}
+.league-cta{padding:0.85em 1.7em;margin-top:1.7em}
+.scan img{width:clamp(84px,7.2*var(--u),124px);height:auto}.hero-copy .scan{font-size:clamp(0.95rem,1.15*var(--u),1.2rem);margin-left:1.4em}
+.hero-video{height:min(92vh,1100px);max-width:112%;margin:0 -6%}
+.sport-chips{flex-wrap:nowrap;justify-content:space-between;max-width:none;margin:clamp(28px,3*var(--u),52px) -4vw 0 0}
+.sport-chip{flex:0 0 auto;font-size:clamp(0.84rem,1.14*var(--u),1.25rem);gap:0.6em}
+.sport-chip svg{width:clamp(66px,6.6*var(--u),118px);height:auto}
+.facts{gap:0.95em;margin-top:1.5em;font-size:clamp(1.2rem,1.95*var(--u),2.1rem)}
+.facts li{font-size:1em;gap:0.7em}.facts svg{width:1.4em;height:1.4em}
+.phone{height:min(80vh,920px)}
+.field-soccer,.field-diamond{width:min(62vw,1080px)}
+.web-alt{font-size:clamp(1.08rem,1.45*var(--u),1.6rem)}.age-note{font-size:clamp(0.92rem,1.1*var(--u),1.2rem)}
+.more{margin-top:clamp(24px,2.4*var(--u),40px)}
+.tier-row{max-width:none;margin-top:clamp(16px,1.7*var(--u),32px);gap:0;margin-right:2vw}
+.tier-row li{padding-block:clamp(4px,0.5*var(--u),10px);gap:calc(1.2*var(--u))}
+.tier-row img{width:clamp(44px,3.9*var(--u),70px);height:auto}
+.tier-row strong{font-size:clamp(1.2rem,1.75*var(--u),1.95rem)}.tier-row span{font-size:clamp(1rem,1.4*var(--u),1.55rem)}
+#tiers .section-sub{text-wrap:balance}
+.tier-video{width:min(112%,86vh);margin:0 -6%}
+#waitlist{padding-top:clamp(72px,6.2*var(--u),100px);padding-bottom:24px}
+.role-btn{font-size:clamp(0.92rem,1.2*var(--u),1.3rem);padding:0.7em 1.15em}
+.waitlist-form{max-width:none}
+.waitlist-input{font-size:clamp(1rem,1.35*var(--u),1.45rem);padding:0.9em 1em}.waitlist-input-label{font-size:clamp(0.78rem,0.95*var(--u),1rem)}
+.waitlist-form .waitlist-input-group+.waitlist-input-group{width:24%!important}
+.waitlist-submit{font-size:clamp(1.08rem,1.45*var(--u),1.6rem);padding:0.9em}
+.exp-btn,.pain-btn{font-size:clamp(0.88rem,1.1*var(--u),1.15rem)}#sports-section .sport-btn{font-size:clamp(0.76rem,0.95*var(--u),1rem)}.sport-btn svg{width:clamp(54px,4.6*var(--u),84px);height:auto}
+/* Form open: tighter, so it stays as close to one screen as it was */
+#waitlist:has(.role-btn.active){--u:min(1vw,1.38vh);padding-top:clamp(62px,5.4*var(--u),84px);padding-bottom:10px}
+#waitlist:has(.role-btn.active) .section-title{font-size:clamp(1.9rem,3.7*var(--u),3.6rem)}
+#waitlist:has(.role-btn.active) .section-sub{font-size:clamp(1rem,1.5*var(--u),1.4rem);margin-bottom:0}
+#waitlist:has(.role-btn.active) .waitlist-input,#waitlist:has(.role-btn.active) .waitlist-submit{padding-block:0.7em}
+#waitlist .field{width:116%;margin-inline:-8%}
+.footer{padding:clamp(66px,5.4*var(--u),88px) max(28px,4vw) 20px}
+.footer .sign-off{height:min(66vh,820px)}
+.footer-links a,.footer-copy{font-size:clamp(0.86rem,1*var(--u),1.05rem)}.footer-social svg{width:26px;height:26px}
+}
+/* Narrower window: the sports go three and three, larger */
+@media(min-height:500px) and (min-width:640px) and (max-width:1099px){
+.sport-chips{flex-wrap:wrap;justify-content:flex-start;gap:16px 0;margin-inline:-8px}
+.role-btn{font-size:clamp(0.8rem,1.62vw,1rem);padding:0.75em 0.85em}.footer-copy{white-space:nowrap;font-size:0.8rem}.footer{column-gap:16px}.footer-links{gap:18px}
+.sport-chip{flex:0 0 33.33%;font-size:clamp(0.76rem,1.82vw,1.15rem)}.sport-chip svg{width:clamp(80px,12.4vw,132px)}
+.facts{font-size:clamp(1.1rem,2.6vw,1.6rem)}
+.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.hero .section-title{font-size:clamp(2.7rem,6.3vw,4.3rem)}.hero .section-title span{white-space:nowrap}
+.split .section-title{font-size:clamp(2.2rem,5.3vw,3.7rem)}
+.section-sub,.hero .section-sub{font-size:clamp(1.08rem,2.4vw,1.6rem)}
+.section-eyebrow{font-size:clamp(0.74rem,1.4vw,0.95rem);letter-spacing:0.14em}
+.tier-row strong{font-size:clamp(1.2rem,2.5vw,1.6rem)}.tier-row span{font-size:clamp(1rem,2vw,1.3rem)}.tier-row img{width:clamp(44px,5.8vw,60px)}
+.hero-cta,.league-cta,.waitlist-submit{font-size:clamp(1.1rem,2.4vw,1.5rem)}
+#waitlist .section-sub{font-size:clamp(1rem,1.98vw,1.4rem)}
+#sports-section .sport-btn{font-size:clamp(0.66rem,1.3vw,0.86rem)}
+.hero-video{max-width:124%;margin:0 -8% 0 -16%}
+.phone{height:min(80vh,78vw)}
+}
+@media(min-height:500px) and (max-width:639px){
+:root{--v:min(1vw,0.623svh)} /* 1% of the width, less on a short screen */
+.nav{padding:11px 18px}.nav-brand{font-size:1.18rem}.nav-brand img{width:36px;height:36px}
+.hero,.split,#waitlist{padding-top:clamp(66px,11svh,84px)}
+.section-eyebrow{font-size:clamp(0.72rem,3.2*var(--v),0.86rem);letter-spacing:0.16em;margin-bottom:6px}
+.hero .section-title{font-size:clamp(2rem,11*var(--v),3.2rem);line-height:1.02;margin-bottom:8px}
+.split .section-title{font-size:clamp(1.75rem,8.4*var(--v),2.4rem);line-height:1.08}
+.hero .section-sub{font-size:clamp(1rem,4.2*var(--v),1.2rem);line-height:1.35;margin-bottom:10px}
+.hero .section-eyebrow{margin-bottom:2px}
+.hero-cta,.footer .hero-cta{font-size:1.12rem;line-height:1.4;padding:12px 32px}
+.hero{padding-bottom:calc(100lvh - 100svh + 26px)}
+.hero-video{height:134%;margin:0;align-self:start;transform:translateY(-8%);
+-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 74%,transparent 91%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 74%,transparent 91%);mask-composite:intersect}
+.sport-chips{gap:6px 0;margin-inline:-8px}.sport-chip{font-size:clamp(0.74rem,3.4*var(--v),0.95rem);gap:2px}.sport-chip svg{width:clamp(56px,16.5*var(--v),84px);height:auto}
+.facts{margin-top:14px;gap:9px}.facts li{font-size:clamp(1.05rem,4.7*var(--v),1.3rem);gap:12px}.facts svg{width:1.4em;height:1.4em}
+.league-cta{font-size:1.08rem;padding:11px 24px;margin-top:16px}
+.stage{padding-top:clamp(16px,3.6svh,40px)}
+#leagues .phone{height:min(calc(100cqh / 0.56),760px)}
+#referees .phone{height:min(calc(100cqh / 0.68),720px)}
+#referees .stage{padding-top:14px;-webkit-mask:linear-gradient(#000 94%,transparent);mask:linear-gradient(#000 94%,transparent)}
+.web-alt{font-size:1.1rem}.age-note{font-size:clamp(0.76rem,3.15*var(--v),0.9rem);margin-inline:-8px}
+#tiers .section-sub{font-size:clamp(0.94rem,4.1*var(--v),1.1rem);line-height:1.38;margin-top:6px}
+.tier-video{height:122%;margin:-7% 0 -6%;align-self:center}
+.tier-row{margin:6px -6px 0 -12px}.tier-row li{padding-block:clamp(1px,0.35svh,6px)}
+.tier-row img{width:clamp(38px,10.9*var(--v),52px);height:auto}.tier-row strong{font-size:clamp(1.15rem,5.2*var(--v),1.45rem)}.tier-row span{font-size:clamp(0.95rem,4.2*var(--v),1.15rem)}
+#waitlist .section-title{font-size:clamp(2rem,10.4*var(--v),2.9rem)}#waitlist .section-sub{font-size:clamp(1rem,4.3*var(--v),1.2rem)}
+.waitlist-box{padding:20px 14px;margin-inline:-6px}
+.role-btn{font-size:clamp(0.86rem,3.75*var(--v),1rem);padding:11px 10px;flex:1 1 auto}
+.waitlist-input{font-size:1rem;padding:13px 14px}.waitlist-input-label{font-size:0.8rem}.waitlist-submit{font-size:1.12rem;padding:14px 20px}
+.exp-btn,.pain-btn{font-size:0.88rem;padding:9px 10px}
+#waitlist:has(.role-btn.active) .section-title{font-size:clamp(1.8rem,8.4*var(--v),2.4rem)}#waitlist:has(.role-btn.active) .waitlist-box{padding-block:14px}#waitlist:has(.role-btn.active) .waitlist-input,#waitlist:has(.role-btn.active) .waitlist-submit{padding-block:11px}
+.sign-off{height:min(50svh,460px);max-width:calc(100% + 36px);margin:0 -18px 8px}
+.footer .hero-cta{padding:14px 52px;margin-bottom:12px}
+.footer-social{margin-bottom:8px}.footer-social svg{width:28px;height:28px}.footer-links{gap:26px;margin-bottom:12px}.footer-links a{font-size:1rem;padding:4px 0}.footer-copy{font-size:0.84rem}
+}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav">

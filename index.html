@@ -318,6 +318,19 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
 .sign-off{width:auto;max-width:100%;height:min(46svh,400px);margin:0 auto 12px}
 .footer .hero-cta{margin-bottom:20px}
 }
+
+/* ── Sports: six small fields, three and three on a phone ── */
+.sport-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 0;max-width:460px;margin-top:32px;padding:0}
+.sport-chip{flex:0 0 33.33%;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;border-radius:0;background:none;font:600 0.8rem/1.2 var(--font-body);color:var(--text2);white-space:nowrap;transition:color 0.3s}
+.sport-chip svg,.sport-btn svg{display:block;width:72px;height:45px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;opacity:0.75;transition:opacity 0.3s,filter 0.3s}
+.sport-chip .b,.sport-btn .b{stroke:#2f6fed}.sport-chip .g,.sport-btn .g{stroke:var(--teal)}.sport-chip .c,.sport-btn .c{stroke:#3fd6f5}
+.sport-chip.on{background:none;border:0;color:var(--white)}
+.sport-chip.on svg,.sport-btn.active svg{opacity:1;filter:drop-shadow(0 0 5px rgba(63,214,245,0.55))}
+.sport-btn{flex:0 0 calc(25% - 6px);max-width:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 2px;white-space:nowrap}
+#sports-section .sport-btn{font-size:0.76rem}.sport-btn svg{width:54px;height:34px}
+.sport-btn:nth-of-type(5){margin-left:auto}.sport-btn:last-of-type{margin-right:auto}
+@media(min-width:900px){.sport-chips{flex-wrap:nowrap;justify-content:space-between;max-width:580px;margin-top:40px}.sport-chip{flex:0 0 auto;font-size:0.78rem}.sport-chip svg{width:66px;height:41px}}
+@media(max-width:639px){.sport-chips{gap:10px 0;max-width:none;margin-top:0}.sport-chip{font-size:0.74rem;gap:5px}.sport-chip svg{width:60px;height:37px}#sports-section .sport-btn{font-size:0.65rem;letter-spacing:-0.01em;gap:4px;padding:6px 0}#sports-section .form-group-chips{gap:5px;margin:0 -10px}#sports-section .sport-btn{flex-basis:calc(25% - 5px)}.hero-video{height:100%;margin-bottom:0;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}.sport-btn svg{width:46px;height:29px}}
 </style>
 <style>
 .league-cta{display:inline-block;margin-top:32px;padding:13px 28px;border:1.5px solid var(--teal);border-radius:12px;color:var(--teal);font-family:var(--font-head);font-weight:700;text-decoration:none}
@@ -347,15 +360,15 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
     <a href="https://apps.apple.com/us/app/leagueofficials/id6761329538" class="hero-cta">Get the App →</a>
     <div class="scan"><img src="app-qr.svg" alt="Code that opens LeagueOfficials on the App Store" width="84" height="84"><span>Scan with your iPhone</span></div>
   </div>
-  <video class="hero-video" id="hero-video" src="hero-whistle.mp4?v=2" poster="hero-whistle.jpg?v=2" width="720" height="900" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-  <div class="sport-chips" aria-label="Sports">
-    <div class="sport-chip"><span>🏀</span> Basketball</div>
-    <div class="sport-chip"><span>⚾</span> Baseball</div>
-    <div class="sport-chip"><span>🥎</span> Softball</div>
-    <div class="sport-chip"><span>⚽</span> Soccer</div>
-    <div class="sport-chip"><span>🥍</span> Lacrosse</div>
-    <div class="sport-chip"><span>🏐</span> Volleyball</div>
-  </div>
+  <video class="hero-video" id="hero-video" loop src="hero-whistle.mp4?v=3" poster="hero-whistle.jpg?v=3" width="720" height="900" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  <ul class="sport-chips" aria-label="Sports">
+    <li class="sport-chip"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M1.3 58.0L94.7 58.0L83.3 30.0L12.7 30.0Z"/><path class="g" d="M48.0 58.0L48.0 30.0M54.3 42.1L54.0 41.0L53.4 40.1L52.3 39.3L51.1 38.7L49.6 38.3L48.0 38.2L46.4 38.3L44.9 38.7L43.7 39.3L42.6 40.1L42.0 41.0L41.7 42.1L41.8 43.1L42.4 44.1L43.4 45.0L44.7 45.7L46.3 46.1L48.0 46.3L49.7 46.1L51.3 45.7L52.6 45.0L53.6 44.1L54.2 43.1L54.3 42.1"/><path class="c" d="M5.9 46.7L23.3 46.7L25.4 37.9L9.5 37.9M7.3 56.1L13.2 55.5L18.9 54.0L23.9 51.6L27.8 48.6L30.4 45.3L31.6 42.1L31.5 39.0L30.1 36.3L27.8 34.1L24.5 32.5L20.6 31.5L16.3 31.2M90.1 46.7L72.7 46.7L70.6 37.9L86.5 37.9M79.7 31.2L75.4 31.5L71.5 32.5L68.2 34.1L65.9 36.3L64.5 39.0L64.4 42.1L65.6 45.3L68.2 48.6L72.1 51.6L77.1 54.0L82.8 55.5L88.7 56.1"/></svg><span>Basketball</span></li>
+    <li class="sport-chip"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M48.0 58.0L87.2 28.6L82.2 26.3L77.1 24.4L71.9 22.8L66.6 21.5L61.4 20.6L56.0 20.0L50.7 19.6L45.3 19.6L40.0 20.0L34.6 20.6L29.4 21.5L24.1 22.8L18.9 24.4L13.8 26.3L8.8 28.6Z"/><path class="g" d="M50.7 43.7L50.6 43.2L50.3 42.8L49.9 42.4L49.3 42.1L48.7 42.0L48.0 41.9L47.3 42.0L46.7 42.1L46.1 42.4L45.7 42.8L45.4 43.2L45.3 43.7L45.4 44.2L45.7 44.6L46.1 45.0L46.6 45.3L47.3 45.5L48.0 45.5L48.7 45.5L49.4 45.3L49.9 45.0L50.3 44.6L50.6 44.2L50.7 43.7M71.7 37.9L69.4 35.3L66.6 33.1L63.4 31.3L59.8 29.9L56.0 28.8L52.0 28.2L48.0 28.0L44.0 28.2L40.0 28.8L36.2 29.9L32.6 31.3L29.4 33.1L26.6 35.3L24.3 37.9"/><path class="c" d="M67.0 43.7L48.0 32.0L29.0 43.7"/></svg><span>Baseball &amp; Softball</span></li>
+    <li class="sport-chip"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M0.5 58.0L95.5 58.0L82.9 27.0L13.1 27.0Z"/><path class="g" d="M48.0 58.0L48.0 27.0M55.7 40.1L55.3 38.9L54.5 37.8L53.2 36.8L51.7 36.1L49.9 35.6L48.0 35.5L46.1 35.6L44.3 36.1L42.8 36.8L41.5 37.8L40.7 38.9L40.3 40.1L40.5 41.4L41.2 42.7L42.4 43.7L44.0 44.6L45.9 45.1L48.0 45.3L50.1 45.1L52.0 44.6L53.6 43.7L54.8 42.7L55.5 41.4L55.7 40.1"/><path class="c" d="M3.4 51.0L17.8 51.0L23.2 31.3L11.4 31.3M92.6 51.0L78.2 51.0L72.8 31.3L84.6 31.3"/></svg><span>Soccer</span></li>
+    <li class="sport-chip"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M1.2 58.0L94.8 58.0L83.3 29.5L12.7 29.5ZM31.0 58.0L35.2 29.5M65.0 58.0L60.8 29.5"/><path class="g" d="M48.0 58.0L48.0 29.5"/><path class="c" d="M22.8 41.7L22.8 41.1L22.6 40.5L22.1 40.0L21.4 39.6L20.5 39.3L19.5 39.2L18.4 39.3L17.4 39.6L16.5 40.0L15.7 40.5L15.1 41.1L14.7 41.7L14.6 42.4L14.8 43.0L15.3 43.6L16.0 44.0L16.9 44.3L18.0 44.4L19.1 44.3L20.1 44.0L21.1 43.6L21.9 43.0L22.5 42.4L22.8 41.7M81.3 41.7L80.9 41.1L80.3 40.5L79.5 40.0L78.6 39.6L77.6 39.3L76.5 39.2L75.5 39.3L74.6 39.6L73.9 40.0L73.4 40.5L73.2 41.1L73.2 41.7L73.5 42.4L74.1 43.0L74.9 43.6L75.9 44.0L76.9 44.3L78.0 44.4L79.1 44.3L80.0 44.0L80.7 43.6L81.2 43.0L81.4 42.4L81.3 41.7"/></svg><span>Lacrosse</span></li>
+    <li class="sport-chip"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M4.4 58.0L91.6 58.0L74.6 16.3L21.4 16.3Z"/><path class="g" d="M11.3 41.1L84.7 41.1M17.9 24.7L78.1 24.7"/><path class="c" d="M11.0 32.1L5.4 14.1M85.0 32.1L90.6 14.1M8.2 23.3L87.8 23.3M5.4 14.1L90.6 14.1M18.2 23.3L16.0 14.1M28.1 23.3L26.7 14.1M38.1 23.3L37.3 14.1M48.0 23.3L48.0 14.1M57.9 23.3L58.7 14.1M67.9 23.3L69.3 14.1M77.8 23.3L80.0 14.1"/></svg><span>Volleyball</span></li>
+    <li class="sport-chip"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M2.0 58.0L94.0 58.0L83.7 32.7L12.3 32.7Z"/><path class="g" d="M48.0 58.0L48.0 32.7"/><path class="c" d="M15.1 58.0L22.5 32.7M80.9 58.0L73.5 32.7M2.0 58.0L17.7 49.2M5.6 49.2L19.9 41.6M8.6 41.6L21.8 35.1M80.9 58.0L90.4 49.2M78.3 49.2L87.4 41.6M76.1 41.6L84.7 35.1"/></svg><span>Flag Football</span></li>
+  </ul>
   <a href="#leagues" class="down" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </section>
 
@@ -447,12 +460,13 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
       <div class="form-group">
         <div id="sports-label" class="form-group-label">What sports do you officiate?</div>
         <div class="form-group-chips">
-          <button class="sport-btn" onclick="toggleSport(this,'baseball')">⚾ Baseball</button>
-          <button class="sport-btn" onclick="toggleSport(this,'basketball')">🏀 Basketball</button>
-          <button class="sport-btn" onclick="toggleSport(this,'softball')">🥎 Softball</button>
-          <button class="sport-btn" onclick="toggleSport(this,'soccer')">⚽ Soccer</button>
-          <button class="sport-btn" onclick="toggleSport(this,'lacrosse')">🥍 Lacrosse</button>
-          <button class="sport-btn" onclick="toggleSport(this,'volleyball')">🏐 Volleyball</button>
+          <button class="sport-btn" onclick="toggleSport(this,'baseball')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M48.0 58.0L87.2 28.6L82.2 26.3L77.1 24.4L71.9 22.8L66.6 21.5L61.4 20.6L56.0 20.0L50.7 19.6L45.3 19.6L40.0 20.0L34.6 20.6L29.4 21.5L24.1 22.8L18.9 24.4L13.8 26.3L8.8 28.6Z"/><path class="g" d="M50.7 43.7L50.6 43.2L50.3 42.8L49.9 42.4L49.3 42.1L48.7 42.0L48.0 41.9L47.3 42.0L46.7 42.1L46.1 42.4L45.7 42.8L45.4 43.2L45.3 43.7L45.4 44.2L45.7 44.6L46.1 45.0L46.6 45.3L47.3 45.5L48.0 45.5L48.7 45.5L49.4 45.3L49.9 45.0L50.3 44.6L50.6 44.2L50.7 43.7M71.7 37.9L69.4 35.3L66.6 33.1L63.4 31.3L59.8 29.9L56.0 28.8L52.0 28.2L48.0 28.0L44.0 28.2L40.0 28.8L36.2 29.9L32.6 31.3L29.4 33.1L26.6 35.3L24.3 37.9"/><path class="c" d="M67.0 43.7L48.0 32.0L29.0 43.7"/></svg><span>Baseball</span></button>
+          <button class="sport-btn" onclick="toggleSport(this,'basketball')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M1.3 58.0L94.7 58.0L83.3 30.0L12.7 30.0Z"/><path class="g" d="M48.0 58.0L48.0 30.0M54.3 42.1L54.0 41.0L53.4 40.1L52.3 39.3L51.1 38.7L49.6 38.3L48.0 38.2L46.4 38.3L44.9 38.7L43.7 39.3L42.6 40.1L42.0 41.0L41.7 42.1L41.8 43.1L42.4 44.1L43.4 45.0L44.7 45.7L46.3 46.1L48.0 46.3L49.7 46.1L51.3 45.7L52.6 45.0L53.6 44.1L54.2 43.1L54.3 42.1"/><path class="c" d="M5.9 46.7L23.3 46.7L25.4 37.9L9.5 37.9M7.3 56.1L13.2 55.5L18.9 54.0L23.9 51.6L27.8 48.6L30.4 45.3L31.6 42.1L31.5 39.0L30.1 36.3L27.8 34.1L24.5 32.5L20.6 31.5L16.3 31.2M90.1 46.7L72.7 46.7L70.6 37.9L86.5 37.9M79.7 31.2L75.4 31.5L71.5 32.5L68.2 34.1L65.9 36.3L64.5 39.0L64.4 42.1L65.6 45.3L68.2 48.6L72.1 51.6L77.1 54.0L82.8 55.5L88.7 56.1"/></svg><span>Basketball</span></button>
+          <button class="sport-btn" onclick="toggleSport(this,'softball')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M48.0 58.0L87.2 28.6L82.2 26.3L77.1 24.4L71.9 22.8L66.6 21.5L61.4 20.6L56.0 20.0L50.7 19.6L45.3 19.6L40.0 20.0L34.6 20.6L29.4 21.5L24.1 22.8L18.9 24.4L13.8 26.3L8.8 28.6Z"/><path class="g" d="M50.7 43.7L50.6 43.2L50.3 42.8L49.9 42.4L49.3 42.1L48.7 42.0L48.0 41.9L47.3 42.0L46.7 42.1L46.1 42.4L45.7 42.8L45.4 43.2L45.3 43.7L45.4 44.2L45.7 44.6L46.1 45.0L46.6 45.3L47.3 45.5L48.0 45.5L48.7 45.5L49.4 45.3L49.9 45.0L50.3 44.6L50.6 44.2L50.7 43.7M71.7 37.9L69.4 35.3L66.6 33.1L63.4 31.3L59.8 29.9L56.0 28.8L52.0 28.2L48.0 28.0L44.0 28.2L40.0 28.8L36.2 29.9L32.6 31.3L29.4 33.1L26.6 35.3L24.3 37.9"/><path class="c" d="M67.0 43.7L48.0 32.0L29.0 43.7"/></svg><span>Softball</span></button>
+          <button class="sport-btn" onclick="toggleSport(this,'soccer')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M0.5 58.0L95.5 58.0L82.9 27.0L13.1 27.0Z"/><path class="g" d="M48.0 58.0L48.0 27.0M55.7 40.1L55.3 38.9L54.5 37.8L53.2 36.8L51.7 36.1L49.9 35.6L48.0 35.5L46.1 35.6L44.3 36.1L42.8 36.8L41.5 37.8L40.7 38.9L40.3 40.1L40.5 41.4L41.2 42.7L42.4 43.7L44.0 44.6L45.9 45.1L48.0 45.3L50.1 45.1L52.0 44.6L53.6 43.7L54.8 42.7L55.5 41.4L55.7 40.1"/><path class="c" d="M3.4 51.0L17.8 51.0L23.2 31.3L11.4 31.3M92.6 51.0L78.2 51.0L72.8 31.3L84.6 31.3"/></svg><span>Soccer</span></button>
+          <button class="sport-btn" onclick="toggleSport(this,'lacrosse')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M1.2 58.0L94.8 58.0L83.3 29.5L12.7 29.5ZM31.0 58.0L35.2 29.5M65.0 58.0L60.8 29.5"/><path class="g" d="M48.0 58.0L48.0 29.5"/><path class="c" d="M22.8 41.7L22.8 41.1L22.6 40.5L22.1 40.0L21.4 39.6L20.5 39.3L19.5 39.2L18.4 39.3L17.4 39.6L16.5 40.0L15.7 40.5L15.1 41.1L14.7 41.7L14.6 42.4L14.8 43.0L15.3 43.6L16.0 44.0L16.9 44.3L18.0 44.4L19.1 44.3L20.1 44.0L21.1 43.6L21.9 43.0L22.5 42.4L22.8 41.7M81.3 41.7L80.9 41.1L80.3 40.5L79.5 40.0L78.6 39.6L77.6 39.3L76.5 39.2L75.5 39.3L74.6 39.6L73.9 40.0L73.4 40.5L73.2 41.1L73.2 41.7L73.5 42.4L74.1 43.0L74.9 43.6L75.9 44.0L76.9 44.3L78.0 44.4L79.1 44.3L80.0 44.0L80.7 43.6L81.2 43.0L81.4 42.4L81.3 41.7"/></svg><span>Lacrosse</span></button>
+          <button class="sport-btn" onclick="toggleSport(this,'volleyball')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M4.4 58.0L91.6 58.0L74.6 16.3L21.4 16.3Z"/><path class="g" d="M11.3 41.1L84.7 41.1M17.9 24.7L78.1 24.7"/><path class="c" d="M11.0 32.1L5.4 14.1M85.0 32.1L90.6 14.1M8.2 23.3L87.8 23.3M5.4 14.1L90.6 14.1M18.2 23.3L16.0 14.1M28.1 23.3L26.7 14.1M38.1 23.3L37.3 14.1M48.0 23.3L48.0 14.1M57.9 23.3L58.7 14.1M67.9 23.3L69.3 14.1M77.8 23.3L80.0 14.1"/></svg><span>Volleyball</span></button>
+          <button class="sport-btn" onclick="toggleSport(this,'flag football')"><svg viewBox="0 0 96 60" aria-hidden="true"><path class="b" d="M2.0 58.0L94.0 58.0L83.7 32.7L12.3 32.7Z"/><path class="g" d="M48.0 58.0L48.0 32.7"/><path class="c" d="M15.1 58.0L22.5 32.7M80.9 58.0L73.5 32.7M2.0 58.0L17.7 49.2M5.6 49.2L19.9 41.6M8.6 41.6L21.8 35.1M80.9 58.0L90.4 49.2M78.3 49.2L87.4 41.6M76.1 41.6L84.7 35.1"/></svg><span>Flag Football</span></button>
         </div>
       </div>
     </div>
@@ -556,7 +570,7 @@ function whenSeen(el,start){
 if(!calm){
   heroVideo.classList.add('wait');
   setTimeout(()=>heroVideo.classList.remove('wait'),1500);
-  clip(heroVideo,{rest:2450})(); // 4.3 seconds of video, so it starts again every 7
+  clip(heroVideo)(); // the video tag loops it: the first and last pictures are the same
 
   // The tier list lights up with the whistle in the clip
   const rows=[...document.querySelectorAll('.tier-row li')],starts=[0,0.95,1.5,2,2.38];
@@ -578,13 +592,15 @@ if(!calm){
   }),{threshold:0.25});
   document.querySelectorAll('.field').forEach(f=>{f.classList.add('ready');fields.observe(f)});
 
-  // Sports pills light up with the field in the hero clip, then all six together
+  // Sports pills light up with the field in the hero clip
   const pills=[...document.querySelectorAll('.sport-chip')];
-  const cues=[[0.5,[0]],[1.33,[3]],[2,[1,2]],[2.8,[4]],[3.3,[0,1,2,3,4,5]]];
+  const cues=[[0,[0]],[0.62,[2]],[2.22,[1]],[3.82,[3]],[5.42,[4]],[7.02,[5]],[9.32,[0]]];
+  let cueing=0;
   const cue=()=>{
+    cancelAnimationFrame(cueing);
     const now=cues.filter(c=>c[0]<=heroVideo.currentTime).pop();
     pills.forEach((p,i)=>p.classList.toggle('on',!!now&&now[1].includes(i)));
-    if(!heroVideo.paused)requestAnimationFrame(cue);
+    if(!heroVideo.paused)cueing=requestAnimationFrame(cue);
   };
   heroVideo.addEventListener('playing',cue);
 }

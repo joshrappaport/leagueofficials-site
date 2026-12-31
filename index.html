@@ -54,7 +54,8 @@ section{padding:64px 32px;max-width:1120px;margin:0 auto}
 .hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(29,212,168,0.06) 0%,transparent 70%);pointer-events:none}
 .hero .section-eyebrow{display:inline-block}
 .hero .section-title{font-size:clamp(2.4rem,5.5vw,4rem);margin-bottom:18px}
-.hero .section-title .hl{color:var(--teal)}
+.section-title .hl{color:var(--teal)}
+.split .section-title .hl{display:inline-block}
 .hero .section-sub{max-width:380px;margin-bottom:28px;font-size:1.1rem;line-height:1.6}
 .hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--bg);font-family:var(--font-head);font-weight:700;font-size:1rem;padding:15px 44px;border-radius:12px;text-decoration:none;transition:all 0.25s}
 .hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--teal-glow)}
@@ -507,7 +508,7 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
 <section id="referees" class="split reveal">
   <div>
     <div class="section-eyebrow">For Officials</div>
-    <h2 class="section-title">Get Booked. Get Paid.</h2>
+    <h2 class="section-title">Get Booked. <span class="hl">Get Paid.</span></h2>
     <ul class="facts">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Games near you</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>See the pay before you claim</li>
@@ -535,7 +536,7 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
 <section id="tiers" class="split reveal">
   <div>
     <div class="section-eyebrow">Whistle Tiers</div>
-    <h2 class="section-title">Work Games. Move Up.</h2>
+    <h2 class="section-title">Work Games. <span class="hl">Move Up.</span></h2>
     <p class="section-sub">A count of games worked on LeagueOfficials, not a certification.</p>
     <ol class="tier-row">
       <li class="tier-bronze"><img src="tiers/tier-bronze.png?v=2" alt="" width="48" height="48"><strong>Bronze</strong><span>First game</span></li>

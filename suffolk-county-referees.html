@@ -150,7 +150,8 @@ h1{font-size:clamp(2.3rem,11vw,3.1rem)}.sub{margin-top:10px}.steps{margin-top:18
     <label class="wide">Games a season<select name="games" required><option value="">Choose</option><option>Under 20</option><option>20 to 50</option><option>51 to 100</option><option>101 to 200</option><option>Over 200</option></select></label>
     <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <p class="err wide" role="alert"></p>
-    <button class="hero-cta wide">Send</button>
+    <p class="err wide" id="need-js">This form needs JavaScript. Email <a href="mailto:hello@leagueofficials.app">hello@leagueofficials.app</a> instead.</p>
+    <button class="hero-cta wide" disabled>Send</button>
     <p class="small wide">We use this only to answer you. <a href="/privacy.html">Privacy</a></p>
   </form>
   <div class="got" id="got" tabindex="-1" hidden><h3>Got It.</h3><p></p></div>
@@ -197,6 +198,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObser
       busy=false;b.disabled=false;b.textContent='Send';
     }).finally(function(){clearTimeout(t)});
   });
+  document.getElementById('need-js').hidden=true;b.disabled=false;
 })();
 </script>
 </body>

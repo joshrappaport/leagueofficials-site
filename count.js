@@ -63,7 +63,7 @@
     if (/^leagueofficials:/.test(href)) return 'open_app';
     if (/^mailto:/.test(href)) return /subject=Set%20up/.test(href) ? 'set_up_league' : 'email';
     if (/^sms:/.test(href)) return 'text_a_friend';
-    if (href === '#start') return 'set_up_league';
+    if (/#start$/.test(href)) return 'set_up_league';
     return null;
   }
 

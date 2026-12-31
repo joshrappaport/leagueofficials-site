@@ -63,6 +63,7 @@
     if (/^leagueofficials:/.test(href)) return 'open_app';
     if (/^mailto:/.test(href)) return /subject=Set%20up/.test(href) ? 'set_up_league' : 'email';
     if (/^sms:/.test(href)) return 'text_a_friend';
+    if (href === '#start') return 'set_up_league';
     return null;
   }
 
@@ -84,5 +85,7 @@
     send('site_button_tapped', { button: button });
   }, true);
 
-  window.countSite = function (event) { if (event === 'keep_me_posted_sent') send('site_form_sent', { form: 'keep_me_posted' }); };
+  // Each is sent only after our server has answered that it has the entry.
+  var FORMS = { keep_me_posted_sent: 'keep_me_posted', league_inquiry_sent: 'league_inquiry', league_inquiry_test: 'league_inquiry_test' };
+  window.countSite = function (event) { if (FORMS.hasOwnProperty(event)) send('site_form_sent', { form: FORMS[event] }); };
 })();

@@ -57,6 +57,7 @@ footer a{color:var(--text3);text-decoration:none}
 /* The app's teal line */
 body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);pointer-events:none}
 </style>
+<script defer src="/count.js"></script>
 </head>
 <body>
 
@@ -88,7 +89,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
     <li><span>Email <a href="mailto:josh@leagueofficials.app?subject=Ref%20for%20Sag%20Harbor%20Youth%20Hoop">josh@leagueofficials.app</a> so he can add you to the league's list.</span></li>
   </ol>
 
-  <a class="btn-outline" id="share" href="sms:&amp;body=Sag%20Harbor%20Youth%20Hoop%20needs%20refs.%20Sign%20up%20free%3A%20https%3A%2F%2Fleagueofficials.app%2Frefs" style="margin-top:22px">Text this to a friend</a>
+  <a class="btn-outline" id="share" href="sms:&amp;body=Sag%20Harbor%20Youth%20Hoop%20needs%20refs.%20Sign%20up%20free%3A%20https%3A%2F%2Fleagueofficials.app%2Frefs%3Futm_source%3Dfriend" style="margin-top:22px">Text this to a friend</a>
 
   <p class="note">Games are open now. Questions? Email <a href="mailto:hello@leagueofficials.app">hello@leagueofficials.app</a>.</p>
 </div>
@@ -103,7 +104,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
   if(!b||!navigator.share)return;
   b.addEventListener('click',function(e){
     e.preventDefault();
-    navigator.share({title:'Refs wanted',text:'Sag Harbor Youth Hoop needs refs. Sign up free:',url:'https://leagueofficials.app/refs'}).catch(function(){});
+    navigator.share({title:'Refs wanted',text:'Sag Harbor Youth Hoop needs refs. Sign up free:',url:'https://leagueofficials.app/refs?utm_source=friend'}).catch(function(){});
   });
 })();
 </script>

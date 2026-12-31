@@ -45,6 +45,7 @@ a { color: var(--teal); }
 /* The app's teal line */
 body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);pointer-events:none}
 </style>
+<script defer src="/count.js"></script>
 </head>
 <body>
 <nav class="nav">
@@ -53,7 +54,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
 </nav>
 <div class="wrap">
   <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: December 21, 2026</div>
+  <div class="updated">Last updated: December 31, 2026</div>
 
   <p>LeagueOfficials LLC, a New York limited liability company ("LeagueOfficials," "we," "us," or "our"), operates the LeagueOfficials mobile application and the website at leagueofficials.app (collectively, the "Service"). This Privacy Policy explains how we collect, use, disclose, and protect your information when you use our Service.</p>
 
@@ -72,6 +73,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
   <ul>
     <li>Device information: device type, operating system, app version, and a push notification token</li>
     <li>Usage data: screens viewed, features used, quiz attempts and results</li>
+    <li>Website visits: pages viewed, the site or link you came from, and buttons tapped. We set no cookies for this.</li>
     <li>Location data: approximate location based on zip code (we do not collect precise GPS location without your consent)</li>
   </ul>
 
@@ -97,7 +99,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
         <li>Supabase: database, sign-in, file storage and the waitlist</li>
         <li>Resend: email</li>
         <li>Expo and Apple: push notifications</li>
-        <li>PostHog: product analytics. It receives your user ID, email address, role and the actions you take in the app. Student accounts send no analytics.</li>
+        <li>PostHog: product analytics. From the app, it receives your user ID, role, a few profile details (such as your tier and number of sports) and the actions you take. Student accounts send no analytics. From this website, it receives the page viewed, the site you came from, and which button was tapped, with no cookies, name or email.</li>
         <li>Sentry: crash reports. It receives your user ID and role.</li>
         <li>OpenStreetMap Nominatim: turns a zip code into an approximate location</li>
         <li>QR Server: draws the QR codes for league and profile links</li>

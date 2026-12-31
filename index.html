@@ -444,6 +444,7 @@ html:has(.role-btn.active),html:has(.waitlist-box :focus){scroll-snap-type:none}
 .footer-social{margin-bottom:8px}.footer-social svg{width:28px;height:28px}.footer-links{gap:26px;margin-bottom:12px}.footer-links a{font-size:1rem;padding:4px 0}.footer-copy{font-size:0.84rem}
 }
 </style>
+<script defer src="/count.js"></script>
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -763,6 +764,7 @@ async function submitWaitlist(){
     if(selectedPains.length)body.pain_points=selectedPains;
     const response=await fetch('https://qknocijyywglylrqmkyt.supabase.co/functions/v1/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(response.ok){msg.style.display='block';msg.style.color='#22C55E';msg.textContent="\u2705 You're in! We'll reach out when we're live in your area.";
+      if(window.countSite)window.countSite('keep_me_posted_sent');
       document.querySelector('.waitlist-box').querySelectorAll('.waitlist-role-select,.waitlist-form,#sports-section,#experience-section,#painpoints-section').forEach(el=>el.style.display='none');
     } else{throw new Error('API error')}
   }catch(err){btn.textContent='Keep Me Posted \u2192';btn.style.opacity='1';btn.style.pointerEvents='auto';msg.style.display='block';msg.style.color='#EF4444';msg.textContent='Something went wrong. Please try again.'}

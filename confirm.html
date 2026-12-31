@@ -31,6 +31,8 @@ h1{font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--whi
 .answer.worked{color:var(--teal)}
 .answer.not{color:var(--warn)}
 .all{margin-bottom:20px}
+.next{margin-bottom:20px}
+a.btn{text-align:center;text-decoration:none}
 .msg{font-size:0.95rem;color:var(--text2);text-align:center;margin-top:8px}
 footer{margin-top:24px;font-size:0.8rem;color:var(--text3);text-align:center}
 footer a{color:var(--text3)}
@@ -47,6 +49,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
   <h1 id="title">Confirm your games</h1>
   <p class="subtitle" id="subtitle">Loading your games.</p>
   <div id="all" class="all" style="display:none"><button class="btn" id="all-btn" type="button">Confirm All</button></div>
+  <div id="next" class="next" style="display:none"><a class="btn" href="/open.html?r=ref">See Open Games</a></div>
   <div id="games"></div>
   <p class="msg" id="msg"></p>
 </div>
@@ -65,6 +68,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
   var elAll = document.getElementById('all');
   var elAllBtn = document.getElementById('all-btn');
   var elGames = document.getElementById('games');
+  var elNext = document.getElementById('next');
   var elMsg = document.getElementById('msg');
 
   function el(tag, cls, text) {
@@ -89,6 +93,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
     elTitle.textContent = 'This link has expired';
     elSub.textContent = 'Open the LeagueOfficials app and go to My Games, or email hello@leagueofficials.app.';
     elAll.style.display = 'none';
+    elNext.style.display = 'none';
     elGames.textContent = '';
   }
 
@@ -113,12 +118,14 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backgr
       elTitle.textContent = 'Nothing to confirm';
       elSub.textContent = 'There are no games to confirm for ' + data.day + '.';
       elAll.style.display = 'none';
+      elNext.style.display = 'none';
       return;
     }
     var open = games.filter(function (g) { return !g.response; });
+    elNext.style.display = open.length === 0 ? 'block' : 'none';
     elTitle.textContent = open.length === 0 ? 'Thank you, ' + data.first_name : 'Confirm your games';
     elSub.textContent = open.length === 0
-      ? 'Your games on ' + data.day + ' are recorded. You can close this page.'
+      ? 'Your games on ' + data.day + ' are recorded.'
       : 'Hi ' + data.first_name + '. These are your games on ' + data.day + '.';
     elAll.style.display = open.length > 1 ? 'block' : 'none';
     elAllBtn.textContent = 'Confirm All ' + open.length + ' Games';

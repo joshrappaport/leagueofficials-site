@@ -30,7 +30,7 @@ a{color:var(--teal)}a:focus-visible{outline:2px solid var(--white);outline-offse
 .hero,.ask{max-width:1360px;margin:0 auto;padding:24px max(18px,5vw)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;column-gap:clamp(24px,5vw,80px);min-height:calc(100svh - 66px)}
 .section-eyebrow{font:700 clamp(0.78rem,1.1vw,1.05rem) var(--font-head);letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-h1 .hl{color:var(--teal);display:inline-block}
+h1 .hl,h2 .hl{color:var(--teal);display:inline-block}
 h1{font:800 clamp(2.5rem,min(5.4vw,10vh),5.2rem)/1.04 var(--font-head);color:var(--white);text-wrap:balance}
 h2{font:800 clamp(1.9rem,3.4vw,3.2rem)/1.08 var(--font-head);color:var(--white);text-wrap:balance}
 .sub{font-size:clamp(1.1rem,1.6vw,1.5rem);line-height:1.45;color:var(--text2);max-width:24em;margin-top:18px}
@@ -124,7 +124,7 @@ h1{font-size:clamp(2.3rem,11vw,3.1rem)}.sub{margin-top:10px}.steps{margin-top:18
   </div>
 </section>
 <section class="ask">
-  <h2>What Refs Ask.</h2>
+  <h2>What <span class="hl">Refs Ask.</span></h2>
   <dl>
     <div><dt>How much does it pay?</dt><dd>Each league sets its own pay, and you see yours before you claim. It can differ if you are certified or work alone. Confirm the game after you work it, and the league pays you directly.</dd></div>
     <div><dt>Do I need to be certified?</dt><dd>Not always. Each league decides.</dd></div>
